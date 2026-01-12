@@ -1,0 +1,18 @@
+# Ejercicio 2: Informe de Ventas Mensuales (pandas + matplotlib)
+
+## Qué hace
+- Genera un CSV de ventas sintéticas (`ventas.csv`)
+- Calcula:
+  - Ventas totales por mes (ingresos)
+  - Producto más vendido por unidades
+  - Producto con mayores ingresos
+- Genera gráficos:
+  - `output/ventas_por_mes.png`
+  - `output/top5_productos.png`
+
+## Ejecutar
+```bash
+source .venv/bin/activate
+cd analisis_ventas
+python generar_datos.py
+python analisis.py
