@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gestor de Tareas</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <h1>Gestor de Tareas</h1>
+
+    <form class="form" action="{{ url_for('agregar') }}" method="post">
+      <input type="text" name="texto_tarea" placeholder="Nueva tarea" required />
+      <button type="submit">Agregar</button>
+    </form>
+
+    {% if tareas|length == 0 %}
+      <p class="muted">No hay tareas aún. Agrega la primera 👇</p>
+    {% else %}
+      <ul class="list">
+        {% for tarea in tareas %}
+          <li class="item">
+            <div class="left">
+              {% if tarea['hecho'] %}
+                <span class="done">{{ tarea['texto'] }}</span>
+              {% else %}
+                <span>{{ tarea['texto'] }}</span>
+              {% endif %}
+            </div>
+
+            <div class="actions">
+              {% if not tarea['hecho'] %}
+                <a class="link" href="{{ url_for('completar', id_=tarea['id']) }}">Completar</a>
+              {% endif %}
+              <form action="{{ url_for('eliminar', id_=tarea['id']) }}" method="post" class="inline">
+                <button class="danger" type="submit">Eliminar</button>
+              </form>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </main>
+</body>
+</html>
